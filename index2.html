@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8"/>
+		<title>Emedege</title>
+		<meta name="description" content="madagascar"/>
+		<meta name="author" content="Benja"/>
+		<meta name="keyword"content="testeo, alo, madagascar"/>
+		<link rel="stylesheet" href="estilos.css">
+	</head>
+
+	<body>
+		<div class="titulo">
+			<header>
+				<h1>Madagascar</h1>
+			</header>
+		</div>
+		<nav>
+    <p>Integrantes</p>
+    <ul class="personajes">
+		<li>
+			<a href="https://www.instagram.com/wtfff.neku/" target="_blank" rel="noopener noreferrer">
+            	<span>Tomate</span>
+            	<img src="images/tomate.jpg" alt="Tomate">
+			</a>
+        </li>
+        <li>
+			<a href="https://www.instagram.com/mr_katari_/" target="_blank" rel="noopener noreferrer">
+				<span>Katari</span>
+				<img src="images/katari.jpg" alt="Katari">
+			</a>
+        </li>
+        <li>
+			<a href="https://www.instagram.com/t0mmy_560/" target="_blank" rel="noopener noreferrer">
+				<span>Tomas</span>
+				<img src="images/tomas.jpg" alt="Tomas">
+			</a>
+        </li>
+        <li>
+			<a href="https://www.instagram.com/benjita2d/" target="_blank" rel="noopener noreferrer">
+				<span>Benja</span>
+				<img src="images/benja.jpg" alt="Benja">
+			</a>
+		</li>
+    </ul>
+	<h3>Redes</h3>
+	<ul class="social">
+		<li>
+			<a href="https://www.tiktok.com/@mdg_cl" target="_blank" rel="noopener noreferrer">
+				<span>tiktok</span>
+				<img src="images/tiktok.png" alt="tiktok">
+			</a>
+		</li>
+	</ul>
+
+<section id="agenda">
+    <h3>Agendar una Junta</h3>
+    <div class="formulario">
+        <input type="text" id="nombreCliente" placeholder="Tu nombre" class="form-user">
+        <select id="seleccionarIntegrante">
+            <option value="Tomate">Tomate</option>
+            <option value="Katari">Katari</option>
+            <option value="Tomas">Tomas</option>
+            <option value="Benja">Benja</option>
+        </select>
+        <input type="date" id="fechaJunta">
+        <button id="btnAgendar">Confirmar Cita</button>
+    </div>
+
+    <h4>Juntas Programadas:</h4>
+    <ul id="listaJuntas"></ul>
+
+	<div style="margin-top: 20px;">
+    <button id="btnLimpiarTodo" style="background-color: #444; color: white; border: 1px solid red; padding: 10px; border-radius: 5px; cursor: pointer;">
+        🗑️ Resetear Agenda Semanal
+    </button>
+	</div>
+</section>
+</nav>
+<script src="scripts.js"></script>
+	</body>
+</html>	

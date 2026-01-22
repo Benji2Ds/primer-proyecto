@@ -1,0 +1,76 @@
+<?php 
+include 'conexion.php';
+
+$stmt = $objPDO->query("SELECT * FROM usuarios where imagen is not null order by nombre");
+$usuarios = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+?>
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8"/>
+		<title>Emedege</title>
+		<meta name="description" content="madagascar"/>
+		<meta name="author" content="Benja"/>
+		<meta name="keyword"content="testeo, alo, madagascar"/>
+		<link rel="stylesheet" href="estilos.css">
+	</head>
+
+	<body>
+		<div class="titulo">
+			<header>
+				<h1>Madagascar </h1>
+			</header>
+		</div>
+		<nav>
+	<p>Integrantes</p>
+    <ul class="personajes">
+		<?php foreach($usuarios as $usuario): ?>
+		<li>
+			<a href="<?php echo $usuario['instagram']; ?>" target="_blank" rel="noopener noreferrer">
+            	<span><?php echo $usuario['nombre']; ?></span>
+            	<img src="<?php echo $usuario['imagen']; ?>" alt="<?php echo $usuario['nombre']; ?>">
+			</a>
+        </li>
+		<?php endforeach; ?>
+    </ul>
+    
+	<h3>Redes</h3>
+	<ul class="social">
+		<li>
+			<a href="https://www.tiktok.com/@mdg_cl" target="_blank" rel="noopener noreferrer">
+				<span>tiktok</span>
+				<img src="images/tiktok.png" alt="tiktok">
+			</a>
+		</li>
+	</ul>
+
+<section id="agenda">
+    <h3>Agendar una Junta</h3>
+    <div class="formulario">
+        <input type="text" id="nombreCliente" placeholder="Tu nombre" class="form-user">
+        <select id="seleccionarIntegrante">
+			<?php foreach($usuarios as $usuario): ?>
+            <option value="<?php echo $usuario['nombre']; ?>"><?php echo $usuario['nombre']; ?></option>
+			<?php endforeach; ?>
+        </select>
+        <input type="date" id="fechaJunta">
+        <button id="btnAgendar">Confirmar Cita</button>
+    </div>
+
+    <h4>Juntas Programadas:</h4>
+    <ul id="listaJuntas"></ul>
+
+	<div style="margin-top: 20px;">
+    <button id="btnLimpiarTodo" style="background-color: #444; color: white; border: 1px solid red; padding: 10px; border-radius: 5px; cursor: pointer;">
+        🗑️ Resetear Agenda Semanal
+    </button>
+	</div>
+</section>
+</nav>
+<script src="scripts.js"></script>
+	</body>
+</html>	
